@@ -485,7 +485,7 @@ html, body { height:100%; background:var(--bg); color:var(--text); font-family:'
 
 <script>
 // ══ Config ══
-const API = 'https://script.google.com/macros/s/AKfycbyGYYgUimbtGedjFEPF4vwAeg8ea4PCWqsycmE1yFTDuEzorh7JBmWekjFMNiAFCT_c/exec';
+const API = 'https://script.google.com/macros/s/AKfycbyFsMSjT6LCz5NTk8AAcgA0oMSTbNikl3rsCkvT_7Z-y53iYTienMbOVuO8y0q5XK53Uw/exec';
 const TOKEN_KEY  = 'budget_token';
 const TOKEN_DAYS = 7;
 
@@ -568,8 +568,13 @@ async function loadData() {
       const txType = r.type==='收入'?'income': r.type==='投資'?'invest':'expense';
       return { ...r, txType, icon: catIcon(r.category, txType) };
     }).filter(r=>r.date&&r.name).sort((a,b)=>b.date.localeCompare(a.date));
+    if (allTx.length === 0) {
+      document.getElementById('errorBanner').textContent = '⚠️ 資料為空，請確認 Google Sheet 有資料';
+      document.getElementById('errorBanner').classList.add('show');
+    }
     renderAll();
   } catch(e) {
+    document.getElementById('errorBanner').textContent = '⚠️ 載入失敗：' + e.message;
     document.getElementById('errorBanner').classList.add('show');
   }
   document.getElementById('loadingOverlay').classList.add('hidden');
